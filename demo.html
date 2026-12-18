@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Savings rate calculator | Future Edge Group</title>
+<style>
+body{background:#f4f6f8;color:#113d42;font:16px/1.6 system-ui,sans-serif;margin:0}main{max-width:1100px;margin:auto;padding:4vw} h1{font:600 clamp(35px,5vw,58px)/1.15 Georgia,serif;letter-spacing:-.04em;margin:14px 0} main>p,footer{max-width:780px;margin:18px 0 30px}a{color:#006955} small{font-weight:650;text-transform:uppercase;letter-spacing:.1em}footer{margin-top:36px}
+.savings-tool{--accent:#00695c;--ink:#103940;--mint:#a3efcf;display:grid;grid-template-columns:minmax(328px,0.94fr) minmax(0,1.45fr);gap:20px;color:#1a3141;color-scheme:light;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums;min-width:0}
+.savings-tool *{box-sizing:border-box}
+.savings-tool :is(p,h2,h3,dl,dd){margin:0;line-height:1.45}
+.savings-tool :is(h2,h3,caption){font:680 18px/1.35 system-ui,sans-serif;letter-spacing:-.015em}
+.savings-tool .wealth-controls,.savings-tool .wealth-chart,.savings-tool .wealth-scroll{border:1px solid #d8e2e7;border-radius:18px;background:white;min-width:0;box-shadow:0 5px 24px #172e4010}
+.savings-tool .wealth-controls{align-self:start;padding:clamp(15px,2vw,24px);display:grid;gap:18px}
+.savings-tool p,.savings-tool .wealth-axis{color:#506472;font-size:13px}
+.savings-tool :is(.wealth-scenarios,.wealth-actions,.wealth-legend){display:flex;flex-wrap:wrap;gap:8px}
+.savings-tool button{cursor:pointer;background:#fff;border:1px solid #9db2bd;border-radius:10px;color:var(--accent);padding:8px 11px;min-height:44px;font:650 13px/1.3 system-ui}
+.savings-tool button:hover{background:#eef4f6}
+.savings-tool button[data-export]{background:var(--accent);color:white;border-color:var(--accent);flex:1}
+.savings-tool button:disabled{opacity:.55;cursor:not-allowed}
+.savings-tool .wealth-fields{display:grid;gap:13px}
+.savings-tool label,.savings-tool .wealth-grid{font-size:14px;font-weight:630;display:grid;gap:6px;min-width:0}
+.savings-tool :is(input,select){min-width:0;width:100%;max-width:100%;font:500 16px/1.45 system-ui;padding:10px;border:1px solid #9db2bd;border-radius:9px;background:#f9fbfc;color:#152e40;resize:vertical;appearance:textfield}
+.savings-tool input::-webkit-inner-spin-button{appearance:none}
+.savings-tool :focus-visible{outline:3px solid #1175b0;outline-offset:2px}
+.savings-tool .wealth-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.savings-tool .wealth-output,.savings-tool [data-results]{min-width:0}
+.savings-tool [data-results]{display:grid;gap:15px;grid-template-columns:minmax(0,1fr)}
+.savings-tool .wealth-lead{background:var(--ink);color:white;padding:clamp(18px,3vw,30px);border-radius:18px;overflow-wrap:anywhere}
+.savings-tool .wealth-lead h3,.savings-tool dt{font:520 14px/1.4 system-ui;color:#e5eff7}
+.savings-tool .wealth-lead>strong{display:block;font:630 clamp(28px,4.4vw,49px)/1.18 system-ui;letter-spacing:-.045em;color:var(--mint);margin:6px 0}
+.savings-tool .wealth-lead p{color:white;font-size:15px}
+.savings-tool dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px;border-top:1px solid #ffffff42;padding-top:16px}
+.savings-tool dd{font-size:17px;font-weight:620}
+.savings-tool .wealth-chart{padding:18px}
+.savings-tool .wealth-scroll{overflow:auto;max-height:365px}
+.savings-tool table{border-collapse:separate;border-spacing:0;font-size:13px;min-width:100%;white-space:nowrap;text-align:right;color:#213949}
+.savings-tool caption{text-align:left;padding:16px;position:sticky;left:0;width:max-content}
+.savings-tool :is(th,td){padding:11px 13px;border-top:1px solid #e3e9ec;text-align:right}
+.savings-tool th:first-child{text-align:left;position:sticky;left:0;background:white}
+.savings-tool thead th,.savings-tool thead th:first-child{position:sticky;top:0;background:#eaf0f4;z-index:1}
+.savings-tool thead th:first-child{z-index:2}
+.savings-tool .wealth-status{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.savings-tool .wealth-error{border-left:4px solid #b5471b;background:#fff3e8;color:#7c2e10;padding:18px}
+@media(max-width:800px){.savings-tool{grid-template-columns:minmax(0,1fr);gap:14px}.savings-tool .wealth-controls{gap:14px}.savings-tool .wealth-lead dl{grid-template-columns:1fr 1fr}}
+
+.savings-tool .wealth-lead dd,.savings-tool .wealth-lead h3{color:white}
+.savings-tool .wealth-chart h3,.savings-tool .wealth-controls h3{color:var(--ink);margin:0;font-size:18px}
+.savings-tool .wealth-chart p{margin:12px 0 0;color:#395661;font:400 14px/1.5 system-ui,sans-serif}
+.savings-tool .wealth-fields label{line-height:1.45;color:#264853}
+.savings-tool .wealth-controls p{margin:0;color:#506472;font:400 13px/1.5 system-ui,sans-serif}
+.savings-tool .wealth-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.savings-tool .wealth-actions button{flex:1 1 auto}
+.savings-tool .quick{display:none}
+.savings-tool .wealth-output{scroll-margin-top:98px}
+.savings-tool :is(p,li,dd){overflow-wrap:anywhere}
+.savings-tool .wealth-lead p{color:white;margin:0;font:450 15px/1.5 system-ui,sans-serif}
+.savings-tool .wealth-lead dl{margin-bottom:0}
+.savings-tool .wealth-lead dd{margin:0}
+@media(max-width:860px){.savings-tool{grid-template-columns:minmax(0,1fr)}.savings-tool .quick{display:block;background:#e8f5f0;border-color:#b6d7ce;text-align:left;font-size:15px}}
+@media(max-width:420px){.savings-tool label{font-size:13px}.savings-tool input{padding:8px}.savings-tool .wealth-lead dd{font-size:15px}.savings-tool .wealth-chart{padding:15px}}
+@media print{.savings-tool{display:block}.savings-tool button,.savings-tool button.quick{display:none}.savings-tool .wealth-scroll{max-height:none;overflow:visible}.savings-tool table{font-size:10px}.savings-tool :is(th,td){padding:3px}.savings-tool .wealth-lead,.savings-tool .wealth-lead *{color:black!important}}
+
+.savings-tool ol{display:grid;gap:18px;margin:20px 0;padding:0;list-style:none}
+.savings-tool li{display:grid;gap:6px;margin:0;padding:0}
+.savings-tool li>div:first-child{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;color:#203f4e;font:560 14px/1.45 system-ui,sans-serif}
+.savings-tool li small{font:450 13px/1.4 system-ui,sans-serif;text-transform:none;color:#526678;letter-spacing:0}
+.savings-tool .rate-track{height:10px;border-radius:8px;background:#e5ecef}
+.savings-tool .rate-track i{display:block;height:100%;border-radius:8px;background:#386382}
+.savings-tool li:nth-child(2) i{background:#00846c}
+.savings-tool li:nth-child(3) i{background:#795897}
+.savings-tool .rate-track i.deficit{background:#c85020}
+
+@media(min-width:861px) and (min-height:900px){.savings-tool .wealth-output{align-self:start;position:sticky;top:92px}}
+@media(max-width:860px){.savings-tool button.quick{position:sticky;top:78px;z-index:3;box-shadow:0 2px 8px #0a342511}.savings-tool :is(input,select){scroll-margin-top:148px}}
+
+</style>
+</head>
+<body>
+<main>
+<small>Future Edge Group · Portfolio tools</small>
+<h1>Savings rate calculator</h1>
+<p>Compare your cash savings with what you save through payroll and what an employer adds.</p>
+<noscript>Enable JavaScript to change inputs and save your results.</noscript>
+<div id="app"><div class="savings-tool"><div class="wealth-controls"><h3>One month of income</h3><p>Use US dollars. Enter take-home pay after taxes and payroll deductions. Examples replace your inputs.</p><div class="wealth-scenarios"><button type="button" data-scenario="0">Monthly pay</button><button type="button" data-scenario="1">No payroll plan</button><button type="button" data-scenario="2">Tight month</button></div><button class="quick" type="button" data-jump>16.67% personal savings rate ↓</button><div class="wealth-fields"><label>Gross pay ($)<input type="number" inputmode="decimal" min="0" step="0.01" name="gross" aria-label="Gross pay ($)" autocomplete="off" required value="6000"></label><label>Take-home pay ($)<input type="number" inputmode="decimal" min="0" step="0.01" name="takeHome" aria-label="Take-home pay ($)" autocomplete="off" required value="4000"></label><label>Spending from take-home pay ($)<input type="number" inputmode="decimal" min="0" step="0.01" name="spending" aria-label="Spending from take-home pay ($)" autocomplete="off" required value="3300"></label><label>Your savings withheld from pay ($)<input type="number" inputmode="decimal" min="0" step="0.01" name="payroll" aria-label="Your savings withheld from pay ($)" autocomplete="off" required value="300"></label><label>Employer contribution ($)<input type="number" inputmode="decimal" min="0" step="0.01" name="employer" aria-label="Employer contribution ($)" autocomplete="off" required value="200"></label><label>Personal target (% of gross pay)<input type="number" inputmode="decimal" min="0" step="0.01" name="target" aria-label="Personal target (% of gross pay)" autocomplete="off" required value="20"></label></div><div class="wealth-actions"><button type="button" data-export>Download CSV</button><button type="button" data-reset>Reset</button></div><p>Private to this tab. Keep downloaded files safe.</p></div><div class="wealth-output" tabindex="-1" role="region" aria-label="One month of income results"><div class="wealth-status" role="status" aria-atomic="true"></div><div data-results><div class="wealth-lead"><h3>Personal savings rate</h3><strong>16.67%</strong><p>To meet your 20% target, save another $200.00 a month. That puts spending at $3,100.00 or less with the same pay.</p><dl><div><dt>Cash left</dt><dd>$700.00</dd></div><div><dt>You save</dt><dd>$1,000.00</dd></div><div><dt>With employer</dt><dd>$1,200.00</dd></div></dl></div><div class="wealth-chart"><h3>Three ways to measure saving</h3><ol><li><div><span>Cash / take-home pay</span><b>17.50%</b></div><div class="rate-track" aria-hidden="true"><i style="width:17.5000%" class=""></i></div><small>$700.00 / $4,000.00</small></li><li><div><span>Your savings / gross pay</span><b>16.67%</b></div><div class="rate-track" aria-hidden="true"><i style="width:16.6667%" class=""></i></div><small>$1,000.00 / $6,000.00</small></li><li><div><span>With employer / total pay</span><b>19.35%</b></div><div class="rate-track" aria-hidden="true"><i style="width:19.3548%" class=""></i></div><small>$1,200.00 / $6,200.00</small></li></ol><p>Payroll savings count once. Employer contributions enter both sides of the last calculation.</p></div><div class="wealth-chart"><h3>At this pace</h3><p>Over 12 identical months your personal savings would be <b>$12,000.00</b> before any investment growth. Your target requires $1,200.00 per month.</p></div></div></div></div></div>
+<footer>
+<h2>How it works</h2>
+<p>Subtract spending from take-home pay for cash savings. Add employee payroll savings once and divide by gross pay for the personal rate. For the combined rate, add the employer contribution to both savings and gross pay. Use monthly USD figures. Exclude transfers to savings from spending. The target is a percentage of gross pay rounded up to the next cent when needed. There is no tax, match or return estimate.</p>
+<p>Fictional amounts in US dollars. For education only. Data stays on this device.</p>
+<a href="https://github.com/TheFutureEdge/savings-rate-calculator">Source code</a> · <a href="https://ipulseai.com/my-wealth#savings-rate-calculator">Open on iPulse AI</a> · <a href="https://bea.gov/data/income-saving/personal-saving-rate">BEA national saving rate definition</a></footer>
+</main>
+<script type="module">
+// Inputs use one period, one currency and no assumed tax or matching rules.
+function hundredths(value, limit, label) {
+  if (!Number.isFinite(value) || value < 0 || value > limit || !/^\d+(\.\d{1,2})?$/.test(String(value)))
+    throw new RangeError(label + ' must be between 0 and ' + limit + ' with up to two decimals.')
+  return Math.round(value * 100)
+}
+
+function calculate({ gross, takeHome, spending, payroll = 0, employer = 0, target = 20 } = {}) {
+  const grossCents = hundredths(gross, 10000000, 'Gross pay')
+  const takeHomeCents = hundredths(takeHome, 10000000, 'Take-home pay')
+  const spendingCents = hundredths(spending, 10000000, 'Spending')
+  const payrollCents = hundredths(payroll, 10000000, 'Employee savings')
+  const employerCents = hundredths(employer, 10000000, 'Employer contribution')
+  const goal = hundredths(target, 100, 'Target percentage')
+  if (!grossCents) throw new RangeError('Enter positive gross pay to calculate a savings rate.')
+  if (takeHomeCents + payrollCents > grossCents)
+    throw new RangeError('Take-home pay plus your payroll savings cannot exceed gross pay. Use amounts for the same month.')
+  const cashCents = takeHomeCents - spendingCents
+  const personalCents = cashCents + payrollCents
+  const totalCents = personalCents + employerCents
+  const compensationCents = grossCents + employerCents
+  // Round up once, so even a fractional-cent target is actually met.
+  const requiredCents = Math.ceil(grossCents * goal / 10000)
+  const gapCents = Math.max(0, requiredCents - personalCents)
+  const spendingLimitCents = takeHomeCents + payrollCents - requiredCents
+  return { grossCents, takeHomeCents, spendingCents, payrollCents, employerCents, target,
+    cashCents, personalCents, totalCents, compensationCents,
+    cashRate: takeHomeCents ? 100 * cashCents / takeHomeCents : null,
+    personalRate: 100 * personalCents / grossCents,
+    combinedRate: 100 * totalCents / compensationCents,
+    requiredCents, gapCents, spendingLimitCents, annualCents: personalCents * 12 }
+}
+
+function toCsv(plan) {
+  const money = n => (n / 100).toFixed(2)
+  const ratio = n => n === null ? '' : n.toFixed(6)
+  return [
+    ['Monthly US dollars','Amount'],
+    ...[['Gross pay',plan.grossCents],['Take-home pay',plan.takeHomeCents],
+      ['Spending',plan.spendingCents],['Payroll savings',plan.payrollCents],
+      ['Employer contribution',plan.employerCents]].map(([label,cents]) => [label,money(cents)]),
+    [], ['Measure','Saved USD','Income USD','Percent'],
+    ['Cash',money(plan.cashCents),money(plan.takeHomeCents),ratio(plan.cashRate)],
+    ['Personal',money(plan.personalCents),money(plan.grossCents),ratio(plan.personalRate)],
+    ['With employer',money(plan.totalCents),money(plan.compensationCents),ratio(plan.combinedRate)],
+    [], ['Target percent','Required USD','Extra per month USD','Spending ceiling USD','Unfunded at zero spending USD','Annual personal savings USD'],
+    [plan.target, money(plan.requiredCents), money(plan.gapCents), money(Math.max(0,plan.spendingLimitCents)),
+      money(Math.max(0,-plan.spendingLimitCents)), money(plan.annualCents)]
+  ].map(row => row.join(',')).join('\r\n') + '\r\n'
+}
+
+
+
+const usd = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'})
+const money = cents => usd.format(cents / 100)
+const metric = (name,value) => '<div><dt>' + name + '</dt><dd>' + value + '</dd></div>'
+function field(name, label, value, step = '0.01', suffix = '') {
+  const kind = step === 'date' ? 'type="date"' : 'type="number" inputmode="decimal" min="0" step="' + step + '"'
+  return '<label>' + label + '<input ' + kind + ' name="' + name + '" aria-label="' + label + suffix +
+    '" autocomplete="off" required value="' + value + '"></label>'
+}
+
+const examples = [
+  ['Monthly pay',{gross:6000,takeHome:4000,spending:3300,payroll:300,employer:200,target:20}],
+  ['No payroll plan',{gross:4200,takeHome:3400,spending:2400,payroll:0,employer:0,target:20}],
+  ['Tight month',{gross:5000,takeHome:3800,spending:4100,payroll:100,employer:100,target:10}],
+]
+function controls(data) {
+  return field('gross','Gross pay ($)',data.gross) + field('takeHome','Take-home pay ($)',data.takeHome) +
+    field('spending','Spending from take-home pay ($)',data.spending) +
+    field('payroll','Your savings withheld from pay ($)',data.payroll) +
+    field('employer','Employer contribution ($)',data.employer) +
+    field('target','Personal target (% of gross pay)',data.target)
+}
+const percent = x => x === null ? 'N/A' : x.toFixed(2) + '%'
+const summary = p => percent(p.personalRate) + ' personal savings rate'
+function schedule(p) {
+  const bar = (title, value, base, rate) => '<li><div><span>' + title + '</span><b>' + percent(rate) + '</b></div>' +
+    '<div class="rate-track" aria-hidden="true"><i style="width:' + Math.min(100,Math.abs(rate || 0)).toFixed(4) + '%" class="' +
+    (value < 0 ? 'deficit' : '') + '"></i></div><small>' + money(value) + ' / ' + money(base) + '</small></li>'
+  const gap = p.gapCents === 0 ? 'You meet your ' + p.target + '% goal. You are saving ' +
+    money(p.personalCents - p.requiredCents) + ' above the monthly minimum.' :
+    p.spendingLimitCents < 0 ? 'Even with no spending you would be ' + money(-p.spendingLimitCents) +
+      ' short of this target. Revisit your income or target.' :
+      'To meet your ' + p.target + '% target, save another ' + money(p.gapCents) +
+      ' a month. That puts spending at ' + money(p.spendingLimitCents) + ' or less with the same pay.'
+  return '<div class="wealth-lead"><h3>Personal savings rate</h3><strong>' + percent(p.personalRate) +
+    '</strong><p>' + gap + '</p><dl>' + metric('Cash left',money(p.cashCents)) +
+    metric('You save',money(p.personalCents)) + metric('With employer',money(p.totalCents)) + '</dl></div>' +
+    '<div class="wealth-chart"><h3>Three ways to measure saving</h3><ol>' +
+    bar('Cash / take-home pay',p.cashCents,p.takeHomeCents,p.cashRate) +
+    bar('Your savings / gross pay',p.personalCents,p.grossCents,p.personalRate) +
+    bar('With employer / total pay',p.totalCents,p.compensationCents,p.combinedRate) +
+    '</ol><p>Payroll savings count once. Employer contributions enter both sides of the last calculation.</p>' +
+    (!p.takeHomeCents ? '<p>A cash rate needs positive take-home pay.</p>' : '') +
+    (p.cashCents < 0 ? '<p>Spending exceeds take-home pay by ' + money(-p.cashCents) + '. Orange bars show deficits. Bars stop at 100%.</p>' : '') +
+    '</div><div class="wealth-chart"><h3>At this pace</h3><p>Over 12 identical months your personal ' +
+    (p.annualCents < 0 ? 'shortfall would be ' : 'savings would be ') + '<b>' + money(Math.abs(p.annualCents)) +
+    '</b> before any investment growth. Your target requires ' + money(p.requiredCents) + ' per month.</p></div>'
+}
+
+function renderCalculator() {
+  const plan = calculate(examples[0][1])
+  return '<div class="savings-tool"><div class="wealth-controls"><h3>One month of income</h3>' +
+    '<p>Use US dollars. Enter take-home pay after taxes and payroll deductions. Examples replace your inputs.</p>' +
+    '<div class="wealth-scenarios">' + examples.map(([title],i) => '<button type="button" data-scenario="' + i + '">' + title + '</button>').join('') +
+    '</div><button class="quick" type="button" data-jump>' + summary(plan) + ' ↓</button>' +
+    '<div class="wealth-fields">' + controls(examples[0][1]) + '</div>' +
+    '<div class="wealth-actions"><button type="button" data-export>Download CSV</button><button type="button" data-reset>Reset</button></div>' +
+    '<p>Private to this tab. Keep downloaded files safe.</p></div>' +
+    '<div class="wealth-output" tabindex="-1" role="region" aria-label="One month of income results">' +
+    '<div class="wealth-status" role="status" aria-atomic="true"></div>' +
+    '<div data-results>' + schedule(plan) + '</div></div></div>'
+}
+
+function mountCalculator(root) {
+  const find = selector => root.querySelector(selector)
+  const result = find('[data-results]')
+  const status = find('[role=status]')
+  const download = find('[data-export]')
+  const quick = find('[data-jump]')
+  const input = name => find('[name="' + name + '"]')
+  const number = name => input(name).valueAsNumber
+
+  function update() {
+    let plan
+    try {
+      plan = calculate(Object.fromEntries(Object.keys(examples[0][1]).map(key => [key, number(key)])))
+    } catch (error) {
+      if (!(error instanceof RangeError)) throw error
+      download.disabled = true
+      quick.textContent = 'Review inputs ↓'
+      const message = document.createElement('p')
+      message.className = 'wealth-error'
+      message.textContent = status.textContent = error.message
+      result.replaceChildren(message)
+      return
+    }
+    download.disabled = false
+    // Only numbers and validated ISO dates are rendered here.
+    result.innerHTML = schedule(plan)
+    status.textContent = summary(plan)
+    quick.textContent = summary(plan) + ' ↓'
+    return plan
+  }
+  function click(event) {
+    const b = event.target.closest('button')
+    if (!b || !root.contains(b) || b.disabled) return
+    if (b === quick) {
+      const output = find('.wealth-output')
+      output.focus({ preventScroll: true })
+      output.scrollIntoView({block:'start'})
+      return
+    }
+    if (b === download) {
+      const plan = update()
+      if (!plan) return
+      const link = document.createElement('a')
+      link.href = URL.createObjectURL(new Blob([toCsv(plan)], {type:'text/csv;charset=utf-8'}))
+      link.download = 'savings-rate-calculator.csv'
+      link.click()
+      setTimeout(() => URL.revokeObjectURL(link.href), 1000)
+      return
+    }
+
+    if (b.hasAttribute('data-reset') || b.hasAttribute('data-scenario')) {
+      find('.wealth-fields').innerHTML = controls(examples[Number(b.dataset.scenario ?? 0)][1])
+      update()
+    }
+  }
+  root.addEventListener('input', update)
+  root.addEventListener('click', click)
+  update()
+  return () => {
+    root.removeEventListener('input', update)
+    root.removeEventListener('click', click)
+  }
+}
+
+mountCalculator(document.getElementById('app'))
+</script>
+</body>
+</html>

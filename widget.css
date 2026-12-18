@@ -1,0 +1,67 @@
+.savings-tool{--accent:#00695c;--ink:#103940;--mint:#a3efcf;display:grid;grid-template-columns:minmax(328px,0.94fr) minmax(0,1.45fr);gap:20px;color:#1a3141;color-scheme:light;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums;min-width:0}
+.savings-tool *{box-sizing:border-box}
+.savings-tool :is(p,h2,h3,dl,dd){margin:0;line-height:1.45}
+.savings-tool :is(h2,h3,caption){font:680 18px/1.35 system-ui,sans-serif;letter-spacing:-.015em}
+.savings-tool .wealth-controls,.savings-tool .wealth-chart,.savings-tool .wealth-scroll{border:1px solid #d8e2e7;border-radius:18px;background:white;min-width:0;box-shadow:0 5px 24px #172e4010}
+.savings-tool .wealth-controls{align-self:start;padding:clamp(15px,2vw,24px);display:grid;gap:18px}
+.savings-tool p,.savings-tool .wealth-axis{color:#506472;font-size:13px}
+.savings-tool :is(.wealth-scenarios,.wealth-actions,.wealth-legend){display:flex;flex-wrap:wrap;gap:8px}
+.savings-tool button{cursor:pointer;background:#fff;border:1px solid #9db2bd;border-radius:10px;color:var(--accent);padding:8px 11px;min-height:44px;font:650 13px/1.3 system-ui}
+.savings-tool button:hover{background:#eef4f6}
+.savings-tool button[data-export]{background:var(--accent);color:white;border-color:var(--accent);flex:1}
+.savings-tool button:disabled{opacity:.55;cursor:not-allowed}
+.savings-tool .wealth-fields{display:grid;gap:13px}
+.savings-tool label,.savings-tool .wealth-grid{font-size:14px;font-weight:630;display:grid;gap:6px;min-width:0}
+.savings-tool :is(input,select){min-width:0;width:100%;max-width:100%;font:500 16px/1.45 system-ui;padding:10px;border:1px solid #9db2bd;border-radius:9px;background:#f9fbfc;color:#152e40;resize:vertical;appearance:textfield}
+.savings-tool input::-webkit-inner-spin-button{appearance:none}
+.savings-tool :focus-visible{outline:3px solid #1175b0;outline-offset:2px}
+.savings-tool .wealth-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.savings-tool .wealth-output,.savings-tool [data-results]{min-width:0}
+.savings-tool [data-results]{display:grid;gap:15px;grid-template-columns:minmax(0,1fr)}
+.savings-tool .wealth-lead{background:var(--ink);color:white;padding:clamp(18px,3vw,30px);border-radius:18px;overflow-wrap:anywhere}
+.savings-tool .wealth-lead h3,.savings-tool dt{font:520 14px/1.4 system-ui;color:#e5eff7}
+.savings-tool .wealth-lead>strong{display:block;font:630 clamp(28px,4.4vw,49px)/1.18 system-ui;letter-spacing:-.045em;color:var(--mint);margin:6px 0}
+.savings-tool .wealth-lead p{color:white;font-size:15px}
+.savings-tool dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px;border-top:1px solid #ffffff42;padding-top:16px}
+.savings-tool dd{font-size:17px;font-weight:620}
+.savings-tool .wealth-chart{padding:18px}
+.savings-tool .wealth-scroll{overflow:auto;max-height:365px}
+.savings-tool table{border-collapse:separate;border-spacing:0;font-size:13px;min-width:100%;white-space:nowrap;text-align:right;color:#213949}
+.savings-tool caption{text-align:left;padding:16px;position:sticky;left:0;width:max-content}
+.savings-tool :is(th,td){padding:11px 13px;border-top:1px solid #e3e9ec;text-align:right}
+.savings-tool th:first-child{text-align:left;position:sticky;left:0;background:white}
+.savings-tool thead th,.savings-tool thead th:first-child{position:sticky;top:0;background:#eaf0f4;z-index:1}
+.savings-tool thead th:first-child{z-index:2}
+.savings-tool .wealth-status{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.savings-tool .wealth-error{border-left:4px solid #b5471b;background:#fff3e8;color:#7c2e10;padding:18px}
+@media(max-width:800px){.savings-tool{grid-template-columns:minmax(0,1fr);gap:14px}.savings-tool .wealth-controls{gap:14px}.savings-tool .wealth-lead dl{grid-template-columns:1fr 1fr}}
+
+.savings-tool .wealth-lead dd,.savings-tool .wealth-lead h3{color:white}
+.savings-tool .wealth-chart h3,.savings-tool .wealth-controls h3{color:var(--ink);margin:0;font-size:18px}
+.savings-tool .wealth-chart p{margin:12px 0 0;color:#395661;font:400 14px/1.5 system-ui,sans-serif}
+.savings-tool .wealth-fields label{line-height:1.45;color:#264853}
+.savings-tool .wealth-controls p{margin:0;color:#506472;font:400 13px/1.5 system-ui,sans-serif}
+.savings-tool .wealth-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.savings-tool .wealth-actions button{flex:1 1 auto}
+.savings-tool .quick{display:none}
+.savings-tool .wealth-output{scroll-margin-top:98px}
+.savings-tool :is(p,li,dd){overflow-wrap:anywhere}
+.savings-tool .wealth-lead p{color:white;margin:0;font:450 15px/1.5 system-ui,sans-serif}
+.savings-tool .wealth-lead dl{margin-bottom:0}
+.savings-tool .wealth-lead dd{margin:0}
+@media(max-width:860px){.savings-tool{grid-template-columns:minmax(0,1fr)}.savings-tool .quick{display:block;background:#e8f5f0;border-color:#b6d7ce;text-align:left;font-size:15px}}
+@media(max-width:420px){.savings-tool label{font-size:13px}.savings-tool input{padding:8px}.savings-tool .wealth-lead dd{font-size:15px}.savings-tool .wealth-chart{padding:15px}}
+@media print{.savings-tool{display:block}.savings-tool button,.savings-tool button.quick{display:none}.savings-tool .wealth-scroll{max-height:none;overflow:visible}.savings-tool table{font-size:10px}.savings-tool :is(th,td){padding:3px}.savings-tool .wealth-lead,.savings-tool .wealth-lead *{color:black!important}}
+
+.savings-tool ol{display:grid;gap:18px;margin:20px 0;padding:0;list-style:none}
+.savings-tool li{display:grid;gap:6px;margin:0;padding:0}
+.savings-tool li>div:first-child{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;color:#203f4e;font:560 14px/1.45 system-ui,sans-serif}
+.savings-tool li small{font:450 13px/1.4 system-ui,sans-serif;text-transform:none;color:#526678;letter-spacing:0}
+.savings-tool .rate-track{height:10px;border-radius:8px;background:#e5ecef}
+.savings-tool .rate-track i{display:block;height:100%;border-radius:8px;background:#386382}
+.savings-tool li:nth-child(2) i{background:#00846c}
+.savings-tool li:nth-child(3) i{background:#795897}
+.savings-tool .rate-track i.deficit{background:#c85020}
+
+@media(min-width:861px) and (min-height:900px){.savings-tool .wealth-output{align-self:start;position:sticky;top:92px}}
+@media(max-width:860px){.savings-tool button.quick{position:sticky;top:78px;z-index:3;box-shadow:0 2px 8px #0a342511}.savings-tool :is(input,select){scroll-margin-top:148px}}
