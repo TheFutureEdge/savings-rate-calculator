@@ -48,3 +48,20 @@ export function toCsv(plan) {
       money(Math.max(0,-plan.spendingLimitCents)), money(plan.annualCents)]
   ].map(row => row.join(',')).join('\r\n') + '\r\n'
 }
+// Turn the exact model output into comparable metrics without parsing display text.
+export function scenarioChanges(current, pinned) {
+  function values(r) {
+    return [
+      ['Cash left', r.cashCents / 100, '$'],
+      ['Personal savings', r.personalCents / 100, '$'],
+      ['Personal rate', r.personalRate, '%'],
+      ['Annual savings', r.annualCents / 100, '$']
+    ]
+  }
+  const saved = pinned ? values(pinned) : []
+  return values(current).map(([label, value, unit], i) => {
+    const before = saved[i]?.[1] ?? null
+    const change = before === null || value === null ? null : value - before
+    return { label, unit, before, value, change }
+  })
+}

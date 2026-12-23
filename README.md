@@ -2,12 +2,22 @@
 
 Compare the cash left after spending with total personal savings and a separate employer-inclusive rate. Convert a target percentage into a monthly spending limit.
 
-[Download the offline calculator](https://github.com/TheFutureEdge/savings-rate-calculator/releases/download/v1.0.0/demo.html) or open `demo.html` locally. The examples work without a server, an account or a network connection. The CSV includes your inputs and results. Treat it as private.
+[Download the offline calculator](https://github.com/TheFutureEdge/savings-rate-calculator/releases/download/v1.1.0/demo.html) or open `demo.html` locally. The examples work without a server, an account or a network connection. The CSV includes your inputs and results. Treat it as private.
+
+## Compare two scenarios
+
+Select **Pin these results** and edit your assumptions. Change spending or payroll savings to compare what you keep each month and each year.
+The comparison stays in memory until you clear it or leave the calculator.
+The download still describes the current plan. The module also exports
+`scenarioChanges(current, pinned)` for comparing two calculation results.
+It returns the value, the previous figure and the signed change. A missing
+checkpoint has no numeric change. Dollar amounts use dollars even when
+the underlying model represents a value in cents.
 
 ## Install and use
 
 ```sh
-npm install https://github.com/TheFutureEdge/savings-rate-calculator/releases/download/v1.0.0/thefutureedge-savings-rate-calculator-1.0.0.tgz
+npm install https://github.com/TheFutureEdge/savings-rate-calculator/releases/download/v1.1.0/thefutureedge-savings-rate-calculator-1.1.0.tgz
 ```
 
 ```js
