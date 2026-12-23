@@ -1,6 +1,6 @@
 {
   "name": "@thefutureedge/savings-rate-calculator",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Compare take-home and gross savings rates, employer contributions and the monthly gap to a target.",
   "license": "MIT",
   "type": "module",

@@ -52,3 +52,15 @@ test('cents reconcile and the spending limit is tight for 2,048 budgets',()=>{
     assert.equal(over.gapCents,1)
   }
 })
+import { scenarioChanges } from './index.js'
+test('compare raw model results with a pinned scenario without changing either', () => {
+  const current = calculate(month)
+  const original = JSON.stringify(current)
+  assert.equal(scenarioChanges(current).length, 4)
+  for (const r of scenarioChanges(current)) {
+    assert.equal(r.change, null)
+    assert.ok(r.value === null || Number.isFinite(r.value))
+  }
+  for (const r of scenarioChanges(current, current)) assert.equal(r.change, r.value === null ? null : 0)
+  assert.equal(JSON.stringify(current), original)
+})
